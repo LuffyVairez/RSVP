@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding RSVP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main">
+  <p id="backWrap" class="hidden" style="text-align:center;margin:0 0 10px"><a href="#" id="backHome" style="color:var(--muted);font:.85rem system-ui,sans-serif">← Back to start</a></p>
+  <header>
+    <small id="eyebrow">Welcome</small>
+    <h1 id="couple"></h1>
+    <p id="when"></p>
+    <p id="dlLine" class="hidden">Please reply by <strong id="deadline"></strong></p>
+  </header>
+
+  <!-- HOME: guest or bride & groom -->
+  <section id="home" class="card">
+    <h2>Who's visiting?</h2>
+    <div class="choice" style="margin-top:12px">
+      <button type="button" class="yes" id="guestBtn">I'm a guest – RSVP</button>
+      <button type="button" id="coupleBtn" style="background:var(--accent);color:var(--onacc)">Bride &amp; Groom – Login</button>
+    </div>
+    <form id="admin" class="hidden" style="margin-top:16px" novalidate>
+      <label class="lbl" for="pw">Passcode</label>
+      <input id="pw" type="password" autocomplete="current-password">
+      <p id="msg" class="err" role="alert"></p>
+      <button class="primary" type="submit" id="login">Log in</button>
+    </form>
+  </section>
+
+  <!-- GUEST STEP 1: find name -->
+  <section id="s1" class="card hidden">
+    <label class="lbl" for="q">Type your first or last name</label>
+    <input id="q" type="text" placeholder="e.g. Maria Santos" autocomplete="off">
+    <div id="matches" class="matches"></div>
+    <div id="nf" class="hidden">
+      <p class="hint">We couldn't find that name on the list.</p>
+      <button type="button" class="ghost" id="useTyped">Continue with the name I typed</button>
+    </div>
+  </section>
+
+  <!-- GUEST STEP 2: details + confirm -->
+  <section id="s2" class="card hidden">
+    <h2 id="hello"></h2>
+    <div class="event"><h3>Wedding details</h3><dl id="eventList"></dl></div>
+    <p class="hint" style="margin-top:18px">Will you be joining us?</p>
+    <div class="choice">
+      <button type="button" class="yes" id="accept">Yes, we'll be there</button>
+      <button type="button" class="no" id="decline">Sorry, can't make it</button>
+    </div>
+    <button type="button" class="ghost" id="back1">Not you? Search again</button>
+  </section>
+
+  <!-- GUEST STEP 3: party -->
+  <form id="s3" class="hidden" novalidate>
+    <div id="partyBox" class="card">
+      <h2>Who's coming?</h2>
+      <p class="hint">Tick everyone in your party. Add anyone else, and mark each person as adult or child.</p>
+      <div id="people"></div>
+      <button type="button" class="ghost" id="addGuest">+ Add a guest</button>
+      <div class="counts">
+        <div><b id="cAdults">0</b><span>Adults</span></div>
+        <div><b id="cKids">0</b><span>Kids</span></div>
+        <div><b id="cTotal">0</b><span>Total</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <label class="lbl" for="em">Email (for your confirmation)</label>
+      <input id="em" type="email" placeholder="you@example.com" autocomplete="email">
+      <label class="lbl" for="nt" style="margin-top:14px">Dietary needs or a note (optional)</label>
+      <textarea id="nt" rows="2"></textarea>
+      <p id="err" class="err" role="alert"></p>
+      <button class="primary" type="submit">Submit RSVP</button>
+      <button type="button" class="ghost" id="back2">Back</button>
+    </div>
+  </form>
+
+  <!-- GUEST STEP 4: thank you -->
+  <section id="done" class="card thanks hidden" aria-live="polite">
+    <div class="check">✓</div>
+    <h2>Thank you! Your RSVP has been submitted.</h2>
+    <p class="hint">A confirmation is going to <strong id="dmail"></strong>.</p>
+    <div id="sum" class="sum"></div>
+    <a class="ghost" id="mailto" href="#">Email me this receipt</a>
+    <button type="button" class="ghost" id="change">Change my response</button>
+    <p class="hint" id="late"></p>
+  </section>
+
+  <!-- BRIDE & GROOM TALLY -->
+  <section id="tally" class="hidden">
+    <p id="status" class="hint" style="text-align:center"></p>
+    <div class="stats" id="stats"></div>
+    <div class="tools">
+      <input id="find" type="text" placeholder="Search family or name">
+      <select id="filter" aria-label="Filter">
+        <option value="all">Everyone</option>
+        <option value="Attending">Attending</option>
+        <option value="Declined">Declined</option>
+        <option value="waiting">Waiting for reply</option>
+      </select>
+      <button class="ghost" id="refresh" type="button">Refresh</button>
+      <button class="ghost" id="csv" type="button">Export CSV</button>
+      <button class="ghost" id="print" type="button">Print</button>
+      <button class="ghost" id="logout" type="button">Log out</button>
+    </div>
+    <div id="groups"></div>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
